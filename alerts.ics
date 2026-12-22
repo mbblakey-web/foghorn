@@ -1,0 +1,111 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Foghorn SF//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Foghorn good weather
+X-WR-TIMEZONE:America/Los_Angeles
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:America/Los_Angeles
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0800
+TZOFFSETTO:-0700
+TZNAME:PDT
+DTSTART:20070311T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0700
+TZOFFSETTO:-0800
+TZNAME:PST
+DTSTART:20071104T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:20261221-washed@foghorn
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=America/Los_Angeles:20261221T130000
+DTEND;TZID=America/Los_Angeles:20261221T150000
+SUMMARY:After the rain: Glen Canyon and Islais Creek
+LOCATION:Glen Canyon and Islais Creek\, San Francisco
+GEO:37.7368;-122.4417
+DESCRIPTION:It rained\, and now it isn't. The air is scrubbed and the woo
+ ds smell incredible. Try Glen Canyon and Islais Creek. Open Foghorn: http
+ s://mbblakey-web.github.io/foghorn/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:After the rain
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261222-night@foghorn
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=America/Los_Angeles:20261222T190000
+DTEND;TZID=America/Los_Angeles:20261222T210000
+SUMMARY:City lights: Tank Hill
+LOCATION:Tank Hill\, San Francisco
+GEO:37.7601;-122.4477
+DESCRIPTION:A clear night. The whole grid is lit up like somebody plugged
+  it in. Try Tank Hill. Open Foghorn: https://mbblakey-web.github.io/fogho
+ rn/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:City lights
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261223-run@foghorn
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=America/Los_Angeles:20261223T100000
+DTEND;TZID=America/Los_Angeles:20261223T120000
+SUMMARY:Perfect for a run: Lake Merced loop
+LOCATION:Lake Merced loop\, San Francisco
+GEO:37.7268;-122.4998
+DESCRIPTION:48 degrees and hardly any wind. Your legs will never have it 
+ easier. Try Lake Merced loop. Open Foghorn: https://mbblakey-web.github.i
+ o/foghorn/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Perfect for a run
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261224-run@foghorn
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=America/Los_Angeles:20261224T060000
+DTEND;TZID=America/Los_Angeles:20261224T080000
+SUMMARY:Perfect for a run: Bernal Hill loop
+LOCATION:Bernal Hill loop\, San Francisco
+GEO:37.7432;-122.4141
+DESCRIPTION:48 degrees and hardly any wind. Your legs will never have it 
+ easier. Try Bernal Hill loop. Open Foghorn: https://mbblakey-web.github.i
+ o/foghorn/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Perfect for a run
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261225-rain@foghorn
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=America/Los_Angeles:20261225T100000
+DTEND;TZID=America/Los_Angeles:20261225T120000
+SUMMARY:Rainy-day plan: SFMOMA
+LOCATION:SFMOMA\, San Francisco
+GEO:37.7857;-122.4011
+DESCRIPTION:It wants to rain. Good. Everything indoors is cozier\, and no
+ body else is out. Try SFMOMA. Open Foghorn: https://mbblakey-web.github.i
+ o/foghorn/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Rainy-day plan
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
