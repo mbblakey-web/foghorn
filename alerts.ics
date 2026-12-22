@@ -49,8 +49,8 @@ SUMMARY:City lights: Tank Hill
 LOCATION:Tank Hill\, San Francisco
 GEO:37.7601;-122.4477
 DESCRIPTION:A clear night. The whole grid is lit up like somebody plugged
-  it in. Try Tank Hill. Open Foghorn: https://mbblakey-web.github.io/fogho
- rn/
+  it in. Bring a friend and a jacket. Try Tank Hill. Open Foghorn: https:/
+ /mbblakey-web.github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:City lights
@@ -64,7 +64,7 @@ DTSTART;TZID=America/Los_Angeles:20261223T100000
 DTEND;TZID=America/Los_Angeles:20261223T120000
 SUMMARY:Perfect for a run: Lake Merced loop
 LOCATION:Lake Merced loop\, San Francisco
-GEO:37.7268;-122.4998
+GEO:37.729;-122.495
 DESCRIPTION:48 degrees and hardly any wind. Your legs will never have it 
  easier. Try Lake Merced loop. Open Foghorn: https://mbblakey-web.github.i
  o/foghorn/
