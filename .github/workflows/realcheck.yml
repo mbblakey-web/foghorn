@@ -1,0 +1,19 @@
+name: Real check
+on: {push: {branches: [v3], paths: [tools/realcheck.py, .github/workflows/realcheck.yml]}}
+permissions: {contents: write}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: (python3 -m http.server 8000 >/dev/null 2>&1 &) ; sleep 1 ; python3 tools/realcheck.py
+      - run: |
+          git config user.name "Foghorn check"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan v3-shots
+          git rm -rf --cached . >/dev/null
+          git add -f shots
+          git commit -qm shots
+          git push -f origin v3-shots

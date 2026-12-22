@@ -1,6 +1,6 @@
 // Always tries the network first, so a push reaches your phone the next time you open the app. Falls back to the saved copy offline.
 const SHELL='foghorn-shell',LIB='foghorn-lib',TILES='foghorn-tiles';
-const FILES=['./','index.html','app.css','app.js','art.js','stories.js','city.js','voice.js','voice-worker.js','version.json','manifest.webmanifest','fonts/anton.woff','fonts/dmsans.woff','icons/180.png','icons/192.png','icons/512.png'];
+const FILES=['./','index.html','app.css','app.js','art.js','stories.js','more.js','places.js','guide.js','talk.js','stops.json','city.js','voice.js','voice-worker.js','version.json','manifest.webmanifest','fonts/anton.woff','fonts/dmsans.woff','icons/180.png','icons/192.png','icons/512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 const DATA='foghorn-data';

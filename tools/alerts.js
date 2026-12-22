@@ -1,0 +1,12 @@
+// Builds alerts.ics: a calendar anyone can subscribe to, with the good-weather moments of the coming week.
+const fs=require('fs'),{OUTINGS,FORECAST,hoursOf,moments,VISTAS,TRAILS,SPOTS,tm}=require('../places.js');
+(async()=>{let j;if(process.argv[2])j=JSON.parse(fs.readFileSync(process.argv[2]));else{const r=await fetch(FORECAST);if(!r.ok)throw Error('forecast '+r.status);j=await r.json()}
+const by=Object.fromEntries([...VISTAS,...TRAILS,...SPOTS].map(p=>[p.id,p])),all=moments(hoursOf(j)),days={},pick=[];
+// At most one a day, rarest first, so the calendar stays worth reading.
+const n=id=>all.filter(m=>m.k.id===id).length;for(const m of all.sort((a,b)=>n(a.k.id)-n(b.k.id)))if(!days[m.h.day]){days[m.h.day]=1;pick.push(m)}
+const p=v=>String(v).padStart(2,'0'),esc=s=>s.replace(/[\\;,]/g,'\\$&'),day=pick.sort((a,b)=>a.h.day<b.h.day?-1:1).slice(0,5);
+const ev=({k,h},i)=>{const s=k.id==='sunset'?Math.max(0,h.sunset-1):h.hr,e=Math.min(23.9,s+2),d=h.day.replace(/-/g,''),t=x=>d+'T'+p(Math.floor(x))+p(Math.floor(x%1*60))+'00',go=k.go.map(x=>by[x]).filter(Boolean),g=go[(+d+i)%go.length];
+  return['BEGIN:VEVENT',`UID:${d}-${k.id}@foghorn`,`DTSTAMP:${new Date().toISOString().slice(0,10).replace(/-/g,'')}T000000Z`,`DTSTART;TZID=America/Los_Angeles:${t(s)}`,`DTEND;TZID=America/Los_Angeles:${t(e)}`,`SUMMARY:${esc(k.n+': '+g.n)}`,`LOCATION:${esc(g.n+', San Francisco')}`,`GEO:${g.c.join(';')}`,`DESCRIPTION:${esc(k.why(h)+' Try '+g.n+'. Open Foghorn: https://mbblakey-web.github.io/foghorn/')}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(k.n),'TRIGGER:-PT2H','END:VALARM','END:VEVENT']};
+const fold=l=>l.replace(/(.{73})(?=.)/g,'$1\r\n ');
+const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Foghorn SF//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:Foghorn good weather','X-WR-TIMEZONE:America/Los_Angeles','REFRESH-INTERVAL;VALUE=DURATION:PT12H','X-PUBLISHED-TTL:PT12H','BEGIN:VTIMEZONE','TZID:America/Los_Angeles','BEGIN:DAYLIGHT','TZOFFSETFROM:-0800','TZOFFSETTO:-0700','TZNAME:PDT','DTSTART:20070311T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:-0700','TZOFFSETTO:-0800','TZNAME:PST','DTSTART:20071104T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE',...day.flatMap(ev),'END:VCALENDAR'];
+fs.writeFileSync('alerts.ics',body.map(fold).join('\r\n')+'\r\n');console.log(day.map(m=>m.h.day+' '+m.h.hr+':00 '+m.k.n).join('\n')||'nothing special this week')})();

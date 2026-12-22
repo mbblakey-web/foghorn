@@ -4,7 +4,7 @@ name: Record the voice
 on:
   push:
     branches: [main]
-    paths: [stories.js, tools/**, .github/workflows/voice.yml]
+    paths: [stories.js, more.js, tools/export.js, tools/record.py, .github/workflows/voice.yml]
   workflow_dispatch:
 permissions: {contents: write, pages: write}
 concurrency: {group: voice, cancel-in-progress: false}
