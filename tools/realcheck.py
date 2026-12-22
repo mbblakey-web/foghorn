@@ -29,6 +29,10 @@ with PW() as p:
     P="(()=>{for(const e of document.querySelectorAll('.pin:not(.dot)')){if(e.hidden)continue;const b=e.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;if(x>85&&x<350&&y>140&&y<470&&document.elementFromPoint(x,y)?.closest('.pin')===e)return[x,y,e.getAttribute('aria-label')]}})()"
     q=g.evaluate(P);print('PIN',q);o=st();drag((q[0],q[1]),(q[0]-70,q[1]+80));print('pin drag',o,st(),'story opened by drag:',g.evaluate("!$('story').hidden"))
     q=g.evaluate(P);g.touchscreen.tap(q[0],q[1]);g.wait_for_timeout(900);print('pin tap opens',q[2],'->',g.evaluate("$('story').hidden?'NOTHING':$('story').querySelector('h2').textContent"));g.screenshot(path='shots/pin.png');g.evaluate("$('story').hidden=true;shown=null")
-    print('double tap',st());[g.touchscreen.tap(60,330) for _ in range(2)];g.wait_for_timeout(1500);print(st())
-    g.evaluate("guide()");g.wait_for_timeout(5000);g.screenshot(path='shots/guide.png');g.evaluate("$('guide').done()");g.click('#b-me');g.wait_for_timeout(2500);print('recentre',st())
+    print('double tap',st(),g.evaluate("document.elementFromPoint(60,330)?.closest('[id]')?.id"));[g.touchscreen.tap(60,330) for _ in range(2)];g.wait_for_timeout(1500);print(st())
+    g.evaluate("guide()");g.wait_for_timeout(5000);g.screenshot(path='shots/guide.png');g.evaluate("$('guide').done()");g.wait_for_timeout(600)
+    print('TOPBAR',g.evaluate("[...'b-me b-set b-city'.split(' ')].map(i=>{const r=$(i).getBoundingClientRect(),e=document.elementFromPoint(r.x+20,r.y+20);return[i,Math.round(r.x),Math.round(r.y),e?.tagName,e?.closest('[id]')?.id]})"),g.evaluate("['story','panel','pick','talk','intro'].filter(i=>!$(i).hidden)"));g.screenshot(path='shots/after.png')
+    try:g.click('#b-me',timeout=8000)
+    except Exception as e:print('CLICK',str(e)[:1200].replace(chr(10),' / '))
+    g.evaluate("$('b-me').click()");g.wait_for_timeout(2500);print('recentre',st())
     print('ERR',json.dumps(sorted(set(er)))[:1500])
