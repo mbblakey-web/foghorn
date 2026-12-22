@@ -1,0 +1,26 @@
+# Every Monday: refresh the Stops list. Drops places that closed or are no longer new, re-reads the Snack Sensei's map.
+name: Weekly stops review
+on:
+  schedule: [{cron: '17 13 * * 1'}]
+  push: {paths: [tools/picks.py, tools/stops.py, .github/workflows/stops.yml]}
+  workflow_dispatch:
+permissions: {contents: write, pages: write}
+concurrency: {group: stops-${{ github.ref }}, cancel-in-progress: true}
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/stops.py
+      - name: Save the list
+        run: |
+          git config user.name "Foghorn stops"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A stops.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Weekly stops review"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push
+      - run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
+        env: {GH_TOKEN: '${{ github.token }}'}
