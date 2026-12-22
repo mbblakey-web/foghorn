@@ -152,3 +152,4 @@ body:has(#turn:not([hidden])) #top{visibility:hidden}
 #toast{pointer-events:none}#toast button{pointer-events:auto}
 .btn{white-space:nowrap}.sheet .row .btn{padding-inline:18px}
 .rail.sm2{align-items:flex-start;scroll-padding:18px}.mini1 .pic{overflow:hidden}.mini1 .pic svg{width:100%;height:150px;margin-top:-28px}
+#hood b{font-size:30px}.acts{gap:8px}.acts .round{width:44px;height:44px}
