@@ -24,33 +24,16 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:20261221-washed@foghorn
-DTSTAMP:20261222T000000Z
-DTSTART;TZID=America/Los_Angeles:20261221T130000
-DTEND;TZID=America/Los_Angeles:20261221T150000
-SUMMARY:After the rain: Glen Canyon and Islais Creek
-LOCATION:Glen Canyon and Islais Creek\, San Francisco
-GEO:37.7368;-122.4417
-DESCRIPTION:It rained\, and now it isn't. The air is scrubbed and the woo
- ds smell incredible. Try Glen Canyon and Islais Creek. Open Foghorn: http
- s://mbblakey-web.github.io/foghorn/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:After the rain
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261222-night@foghorn
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Los_Angeles:20261222T190000
 DTEND;TZID=America/Los_Angeles:20261222T210000
-SUMMARY:City lights: Tank Hill
-LOCATION:Tank Hill\, San Francisco
-GEO:37.7601;-122.4477
+SUMMARY:City lights: Treasure Island
+LOCATION:Treasure Island\, San Francisco
+GEO:37.8165;-122.3712
 DESCRIPTION:A clear night. The whole grid is lit up like somebody plugged
-  it in. Bring a friend and a jacket. Try Tank Hill. Open Foghorn: https:/
- /mbblakey-web.github.io/foghorn/
+  it in. Bring a friend and a jacket. Try Treasure Island. Open Foghorn: h
+ ttps://mbblakey-web.github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:City lights
@@ -62,12 +45,12 @@ UID:20261223-run@foghorn
 DTSTAMP:20261222T000000Z
 DTSTART;TZID=America/Los_Angeles:20261223T100000
 DTEND;TZID=America/Los_Angeles:20261223T120000
-SUMMARY:Perfect for a run: Lake Merced loop
-LOCATION:Lake Merced loop\, San Francisco
-GEO:37.729;-122.495
+SUMMARY:Perfect for a run: Crissy Field to Fort Point
+LOCATION:Crissy Field to Fort Point\, San Francisco
+GEO:37.806;-122.4483
 DESCRIPTION:48 degrees and hardly any wind. Your legs will never have it 
- easier. Try Lake Merced loop. Open Foghorn: https://mbblakey-web.github.i
- o/foghorn/
+ easier. Try Crissy Field to Fort Point. Open Foghorn: https://mbblakey-we
+ b.github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Perfect for a run
@@ -75,33 +58,50 @@ TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:20261224-run@foghorn
+UID:20261224-rain@foghorn
 DTSTAMP:20261222T000000Z
-DTSTART;TZID=America/Los_Angeles:20261224T060000
-DTEND;TZID=America/Los_Angeles:20261224T080000
-SUMMARY:Perfect for a run: Bernal Hill loop
-LOCATION:Bernal Hill loop\, San Francisco
-GEO:37.7432;-122.4141
-DESCRIPTION:48 degrees and hardly any wind. Your legs will never have it 
- easier. Try Bernal Hill loop. Open Foghorn: https://mbblakey-web.github.i
- o/foghorn/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Perfect for a run
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:20261225-rain@foghorn
-DTSTAMP:20261222T000000Z
-DTSTART;TZID=America/Los_Angeles:20261225T100000
-DTEND;TZID=America/Los_Angeles:20261225T120000
-SUMMARY:Rainy-day plan: SFMOMA
-LOCATION:SFMOMA\, San Francisco
-GEO:37.7857;-122.4011
+DTSTART;TZID=America/Los_Angeles:20261224T170000
+DTEND;TZID=America/Los_Angeles:20261224T190000
+SUMMARY:Rainy-day plan: Musée Mécanique
+LOCATION:Musée Mécanique\, San Francisco
+GEO:37.8093;-122.4158
 DESCRIPTION:It wants to rain. Good. Everything indoors is cozier\, and no
- body else is out. Try SFMOMA. Open Foghorn: https://mbblakey-web.github.i
- o/foghorn/
+ body else is out. Try Musée Mécanique. Open Foghorn: https://mbblakey-web
+ .github.io/foghorn/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Rainy-day plan
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261225-fog@foghorn
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=America/Los_Angeles:20261225T170000
+DTEND;TZID=America/Los_Angeles:20261225T190000
+SUMMARY:Walk into the fog: Mount Sutro Forest
+LOCATION:Mount Sutro Forest\, San Francisco
+GEO:37.7606;-122.4508
+DESCRIPTION:Karl is in town. Streetlights with halos\, horns on the water
+ . It never looks more like itself. Try Mount Sutro Forest. Open Foghorn: 
+ https://mbblakey-web.github.io/foghorn/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Walk into the fog
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261226-rain@foghorn
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=America/Los_Angeles:20261226T100000
+DTEND;TZID=America/Los_Angeles:20261226T120000
+SUMMARY:Rainy-day plan: Cable Car Museum
+LOCATION:Cable Car Museum\, San Francisco
+GEO:37.7947;-122.4115
+DESCRIPTION:It wants to rain. Good. Everything indoors is cozier\, and no
+ body else is out. Try Cable Car Museum. Open Foghorn: https://mbblakey-we
+ b.github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Rainy-day plan
