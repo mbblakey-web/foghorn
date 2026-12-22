@@ -5,7 +5,9 @@ on:
   push: {paths: [tools/picks.py, tools/stops.py, .github/workflows/stops.yml]}
   workflow_dispatch:
 permissions: {contents: write, pages: write}
-concurrency: {group: stops-${{ github.ref }}, cancel-in-progress: true}
+concurrency:
+  group: stops-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   review:
     runs-on: ubuntu-latest
