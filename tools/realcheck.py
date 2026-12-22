@@ -26,7 +26,7 @@ with PW() as p:
     tri('home',195,270);g.click('#b-city');tri('city',195,330)
     g.evaluate("$('b-city').getAttribute('aria-pressed')");g.click('nav [data-v=eat]');tri('stops',195,300)
     g.click('nav [data-v=walk]');g.wait_for_timeout(1500);g.evaluate("follow=false;M.jumpTo({center:[-122.4060,37.7965],zoom:15.4})");g.wait_for_timeout(2500)
-    P="(()=>{for(const e of document.querySelectorAll('.pin:not(.dot)')){if(e.hidden)continue;const b=e.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;if(x>120&&x<300&&y>150&&y<420&&document.elementFromPoint(x,y)?.closest('.pin')===e)return[x,y,e.getAttribute('aria-label')]}})()"
+    P="(()=>{for(const e of document.querySelectorAll('.pin:not(.dot)')){if(e.hidden)continue;const b=e.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;if(x>85&&x<350&&y>140&&y<470&&document.elementFromPoint(x,y)?.closest('.pin')===e)return[x,y,e.getAttribute('aria-label')]}})()"
     q=g.evaluate(P);print('PIN',q);o=st();drag((q[0],q[1]),(q[0]-70,q[1]+80));print('pin drag',o,st(),'story opened by drag:',g.evaluate("!$('story').hidden"))
     q=g.evaluate(P);g.touchscreen.tap(q[0],q[1]);g.wait_for_timeout(900);print('pin tap opens',q[2],'->',g.evaluate("$('story').hidden?'NOTHING':$('story').querySelector('h2').textContent"));g.screenshot(path='shots/pin.png');g.evaluate("$('story').hidden=true;shown=null")
     print('double tap',st());[g.touchscreen.tap(60,330) for _ in range(2)];g.wait_for_timeout(1500);print(st())
