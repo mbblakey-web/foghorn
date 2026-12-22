@@ -170,3 +170,5 @@ body:has(#turn:not([hidden])) #top{visibility:hidden}
 .gask{display:grid;gap:10px;padding:64px 24px 18px;width:100%;max-width:380px}.gask p{background:#fff;color:#0d2b33;border-radius:20px 20px 4px 20px;padding:11px 16px;font-weight:500;justify-self:end}.gask p:nth-child(2){justify-self:start;border-radius:20px 20px 20px 4px}.gask b{position:relative;width:76px;height:76px;display:grid;place-items:center;justify-self:center;margin-top:10px}.gask b i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ff9a6b,#cf3f27 62%,#8f2417)}.gask b svg{position:relative;width:32px;height:32px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
 @media(max-height:640px){.gv{min-height:180px}.gp{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.on .gf.go{animation:none;opacity:0}.on .gline{animation:none;stroke-dashoffset:0}.on .gdot{animation:none;offset-distance:100%}.on .gnear>i{animation:none}}
+
+.buffering #s-play{animation:buf 1s ease-in-out infinite}@keyframes buf{50%{opacity:.55}}
