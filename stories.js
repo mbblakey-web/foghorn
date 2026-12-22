@@ -158,4 +158,6 @@ const EATS=[
 // Shared by the app and the voice builder, so recorded audio lines up with the words on screen.
 const splitText=t=>(t.replace(/\b(?:[A-Z]\.){2,}/g,m=>m.replace(/\./g,'\u2024')).match(/[^.!?]+[.!?]+["”]?\s*|[^.!?]+$/g)||[t]).map(x=>x.replace(/\u2024/g,'.')).reduce((a,x)=>{const l=a.at(-1);if(l!==undefined&&l.trim().length<28)a[a.length-1]=l+x;else a.push(x);return a},[]);
 const hashText=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
-if(typeof module!=='undefined')module.exports={S,T,HOODS,EATS,splitText,hashText};
+// Neighborhood hellos: the plain one, and the one that opens a walk. Both get recorded.
+const hello=(n,open)=>({id:(open?'go-':'h-')+n.replace(/\W+/g,'-'),t:(open?'Alright, let\'s go. Phone away, eyes up. ':'')+HOODS[n][1]});
+if(typeof module!=='undefined')module.exports={hello,S,T,HOODS,EATS,splitText,hashText};

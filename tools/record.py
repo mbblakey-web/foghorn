@@ -5,6 +5,8 @@ import numpy as np
 
 RATE, VOICE, GAP = 24000, "af_heart", 0.22
 HORN = "https://cdn.freesound.org/previews/833/833643_7037-lq.mp3"  # Tim Kahn, CC BY 4.0
+TAKE = 2  # raise to re-record everything
+LOUD = ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "24000"]  # loud enough for a street
 
 
 def to_mp3(samples, rate, path, bitrate="56k", extra=()):
@@ -51,7 +53,7 @@ def main(script, folder):
     index_file = out / "index.json"
     index = json.loads(index_file.read_text()) if index_file.exists() else {}
     todo = [s for s in json.loads(Path(script).read_text())
-            if index.get(s["id"], {}).get("h") != s["h"] or not (out / f"{s['id']}.mp3").exists()]
+            if index.get(s["id"], {}).get("h") != s["h"] or index[s["id"]].get("v") != TAKE or not (out / f"{s['id']}.mp3").exists()]
     print(len(todo), "stories to record")
     if todo:
         from kokoro import KPipeline
@@ -63,8 +65,8 @@ def main(script, folder):
                 starts.append(round(t, 2))
                 clips += [a, np.zeros(int(GAP * RATE), np.float32)]
                 t += len(a) / RATE + GAP
-            to_mp3(np.concatenate(clips), RATE, out / f"{s['id']}.mp3")
-            index[s["id"]] = {"h": s["h"], "t": starts}
+            to_mp3(np.concatenate(clips), RATE, out / f"{s['id']}.mp3", extra=LOUD)
+            index[s["id"]] = {"h": s["h"], "t": starts, "v": TAKE}
             index_file.write_text(json.dumps(index, separators=(",", ":")))
             print("recorded", s["id"], round(t), "s")
 

@@ -98,7 +98,7 @@ const nearSig=()=>{const r=+st.set.pace+Math.min(acc,30);return near(S.filter(s=
 function turns(){const e=$('turn');if(!plan?.steps.length){e.hidden=true;return}const n=plan.steps.find((s,i)=>!W.turns.has(i)&&dist(pos,s.c)<70);if(!n){e.hidden=true;return}e.hidden=false;e.textContent=`${n.t}, ${fmt(dist(pos,n.c))}`;const i=plan.steps.indexOf(n);if(dist(pos,n.c)<24){W.turns.add(i);if(!P.on&&!W.sim)sayNow(n.t+'.').then(()=>trigger())}}
 function trigger(){
   if(!W||W.paused||P.on||!pos||W.busy||!$('talk').hidden)return;
-  const h=hoodOf(pos);if(h&&greeted!==h){const first=greeted===null;greeted=h;if(!st.hoods[h]||first||Date.now()-st.hoods[h]>20*864e5){const new1=!st.hoods[h];if(!W.sim){st.hoods[h]=Date.now();save()}return arrive({id:'h'+h,kind:'hood',n:new1?cap(hoodName(h)):'Back in '+hoodName(h),a:'Neighborhood',c:pos,th:'Community',t:(first&&plan?`Alright, ${plan.n.replace(/,$/,'')}. About ${plan.mins} minutes, and I'll tell you when to look up. `:first?'Alright, let\'s go. Phone away, eyes up. ':'')+HOODS[h][1],s:[]})}}
+  const h=hoodOf(pos);if(h&&greeted!==h){const first=greeted===null;greeted=h;if(!st.hoods[h]||first||Date.now()-st.hoods[h]>20*864e5){const new1=!st.hoods[h];if(!W.sim){st.hoods[h]=Date.now();save()}return arrive({...hello(h,first),kind:'hood',n:new1?cap(hoodName(h)):'Back in '+hoodName(h),a:'Neighborhood',c:pos,th:'Community',s:[]})}}
   const s=nearSig();if(s)return arrive(s);
   const e=plan?.stops.find(x=>x.eat&&!W.told.has(x.id)&&dist(pos,x.c)<55);if(e){W.told.add(e.id);dkey='';toast(`${e.n} is right here.`,'Pause for it',pause);return void sayNow(`Hungry? Thirsty? That's ${e.n}, right here. ${e.d}. Take your time, I'll wait.`).then(()=>{player();trigger()})}
   if(plan&&!W.sim&&!W.done&&W.dist>300&&!plan.stops.some(x=>!W.told.has(x.id)&&!W.skip.has(x.id)&&!st.heard[x.id])&&dist(pos,plan.path.at(-1))<60){W.done=true;toast('That is the end of this walk.','Finish',finish)}
@@ -117,7 +117,7 @@ setInterval(()=>{if(!W)return;const e=$('d-time');if(e)e.textContent=clock(elaps
 // ---------- Neighborhood header ----------
 let hk='';function hood(force){const n=hoodOf(place()),k=n+Object.keys(st.blocks).length+(W?.blocks.size||0);if(k===hk&&!force)return;hk=k;const tot=blockTotals().by[n]||0,mine=[...new Set([...Object.keys(st.blocks),...(W?.sim?W.blocks:[])])].filter(h=>hoodOf(hexC(h))===n).length,p=tot?Math.min(100,mine/tot*100):0;
   $('hood').innerHTML=`<b>${esc(cap(hoodName(n)))}</b><span>${mine} of ${tot} blocks clear</span><i><u style="width:${Math.max(p,mine?3:0)}%"></u></i>`}
-$('hood').onclick=()=>{const n=hoodOf(place());if(n)openStory({id:'h'+n,kind:'hood',n:cap(hoodName(n)),a:'Neighborhood',c:place(),th:'Community',t:HOODS[n][1],s:[]})};
+$('hood').onclick=()=>{const n=hoodOf(place());if(n)openStory({...hello(n),kind:'hood',n:cap(hoodName(n)),a:'Neighborhood',c:place(),th:'Community',s:[]})};
 
 // ---------- Dock ----------
 let dkey='';const greet=()=>{const h=new Date().getHours();return h<5?'Up late?':h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Nice night for it'};
