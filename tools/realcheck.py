@@ -1,12 +1,6 @@
 import json,time,urllib.request,urllib.parse,os
 from playwright.sync_api import sync_playwright as PW
 os.makedirs('shots',exist_ok=True)
-for q in ['164 South Park Street','Pier 38','600 3rd Street','1449 Montgomery Street','1010 Cole Street','3180 18th Street','99 Grove Street','Moscone West','540 Washington Street','2140 Taylor Street','945 Bryant Street','513 Parnassus Avenue','891 Post Street','29 Russell Street','1450 Noriega Street']:
-    try:
-        u='https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+urllib.parse.quote(q+', San Francisco, CA')
-        r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'foghorn-sf check'}),timeout=20));print('GEO',q,r and [r[0]['lat'][:9],r[0]['lon'][:11],r[0]['display_name'][:70]])
-    except Exception as e:print('GEO',q,'ERR',e)
-    time.sleep(1.2)
 with PW() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);er=[]
     c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,has_touch=True,is_mobile=True,geolocation={'latitude':37.7599,'longitude':-122.4215,'accuracy':9},permissions=['geolocation'],timezone_id='America/Los_Angeles',service_workers='block')
@@ -31,5 +25,10 @@ with PW() as p:
     print('TOP',g.evaluate("[[195,200],[195,300],[120,380],[300,420]].map(p=>{const e=document.elementFromPoint(...p);return (e.id||e.className||e.tagName)+''})"))
     tri('home',195,270);g.click('#b-city');tri('city',195,330)
     g.evaluate("$('b-city').getAttribute('aria-pressed')");g.click('nav [data-v=eat]');tri('stops',195,300)
-    g.click('nav [data-v=walk]');g.wait_for_timeout(1500);g.click('#b-me');g.wait_for_timeout(2500);print('recentre',st())
+    g.click('nav [data-v=walk]');g.wait_for_timeout(1500);g.evaluate("follow=false;M.jumpTo({center:[-122.4060,37.7965],zoom:15.4})");g.wait_for_timeout(2500)
+    P="(()=>{for(const e of document.querySelectorAll('.pin:not(.dot)')){if(e.hidden)continue;const b=e.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;if(x>120&&x<300&&y>150&&y<420&&document.elementFromPoint(x,y)?.closest('.pin')===e)return[x,y,e.getAttribute('aria-label')]}})()"
+    q=g.evaluate(P);print('PIN',q);o=st();drag((q[0],q[1]),(q[0]-70,q[1]+80));print('pin drag',o,st(),'story opened by drag:',g.evaluate("!$('story').hidden"))
+    q=g.evaluate(P);g.touchscreen.tap(q[0],q[1]);g.wait_for_timeout(900);print('pin tap opens',q[2],'->',g.evaluate("$('story').hidden?'NOTHING':$('story').querySelector('h2').textContent"));g.screenshot(path='shots/pin.png');g.evaluate("$('story').hidden=true;shown=null")
+    print('double tap',st());[g.touchscreen.tap(60,330) for _ in range(2)];g.wait_for_timeout(1500);print(st())
+    g.evaluate("guide()");g.wait_for_timeout(5000);g.screenshot(path='shots/guide.png');g.evaluate("$('guide').done()");g.click('#b-me');g.wait_for_timeout(2500);print('recentre',st())
     print('ERR',json.dumps(sorted(set(er)))[:1500])
