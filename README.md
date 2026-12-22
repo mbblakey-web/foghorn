@@ -14,7 +14,8 @@ Raise `v` in `version.json` and write a line in `notes`; phones show it after up
 
 - **Which stops are listed, and why:** `tools/picks.py`. Every place needs a source. Give a new place its opening month.
 - **Vistas, nature routes, landmarks, weather ideas:** `places.js`
-- **Stories:** `stories.js`. Long versions: `more.js`. Never reuse an `id`; stamps are stored by it.
+- **Stories:** `stories.js`. Long versions: `more.js`. `k` is the one-line summary shown above the story. Open with who and why it mattered, then tell it. Never reuse an `id`; stamps are stored by it.
+- **The welcome guide:** `guide()` in `app.js`
 - **Map, activities, turn-by-turn, place search, learning:** `guide.js`
 - **Live conversation:** `talk.js`. Voices and the foghorn: `voice.js`, `voice-worker.js`
 - **City data, blocks, route planner:** `city.js`
