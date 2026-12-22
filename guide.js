@@ -1,7 +1,7 @@
 'use strict';
 // Foghorn's sense of direction: activities, live location, the city map, turn-by-turn, places, weather ideas and learning.
 
-const TH=['History','Crime','Film & TV','Sports','Books & music','Architecture','Lay of the land','Weather','Modern SF','Famous homes','Food & drink','Community','Nature','Public art'];
+const TH=['History','Crime','Film & TV','Sports','Books & music','Architecture','Lay of the land','Weather','Tech','Modern SF','Famous homes','Food & drink','Community','Nature','Public art'];
 // ---------- Activities ----------
 const gi=d=>`<svg class="ic" viewBox="0 0 24 24">${d}</svg>`;
 const MODES={

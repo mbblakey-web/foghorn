@@ -1,26 +1,46 @@
-# Records every signature story and neighborhood hello in a natural human voice, and trims the real foghorn.
-# Runs by itself whenever stories.js changes. Free for public repositories.
+# Records every story and neighborhood hello in a natural human voice, and trims the real foghorn.
+# Runs by itself whenever the stories change, split across eight machines. Free for public repositories.
 name: Record the voice
 on:
   push:
-    branches: [main]
+    branches: [main, 'v[0-9]*']
     paths: [stories.js, more.js, tools/export.js, tools/record.py, .github/workflows/voice.yml]
   workflow_dispatch:
 permissions: {contents: write, pages: write}
-concurrency: {group: voice, cancel-in-progress: false}
+concurrency:
+  group: voice-${{ github.ref_name }}
+  cancel-in-progress: true
 jobs:
   record:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
+      - run: node tools/export.js > /tmp/script.json
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
       - run: pip install "torch==2.8.0" --index-url https://download.pytorch.org/whl/cpu
       - run: pip install "kokoro>=0.9.4" soundfile numpy
-      - run: node tools/export.js > /tmp/script.json
-      - run: python tools/record.py /tmp/script.json audio
+      - run: python tools/record.py /tmp/script.json audio ${{ matrix.share }} 8 new
+      - uses: actions/upload-artifact@v4
+        with:
+          name: share-${{ matrix.share }}
+          path: new
+          retention-days: 2
+  save:
+    needs: record
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: new}
+      - run: pip install numpy && python tools/record.py merge audio new
       - name: Save the recordings
         run: |
           git config user.name "Foghorn voice"
@@ -28,8 +48,9 @@ jobs:
           git add audio
           git diff --cached --quiet && exit 0
           git commit -m "Record voice"
-          git pull --rebase origin main
-          git push
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
       - name: Publish the site
+        if: github.ref_name == 'main'
         run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
         env: {GH_TOKEN: '${{ github.token }}'}

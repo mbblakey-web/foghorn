@@ -1,5 +1,9 @@
-"""Record stories with the Kokoro voice model. Only re-records lines whose words changed."""
-import json, subprocess, sys, tempfile, urllib.request
+"""Record stories with the Kokoro voice model. Only re-records lines whose words changed.
+
+record.py script.json audio 2 6 new   records share 2 of 6 into the folder "new"
+record.py merge audio new             folds finished shares into the library
+"""
+import json, shutil, subprocess, sys, tempfile, urllib.request
 from pathlib import Path
 import numpy as np
 
@@ -9,7 +13,7 @@ TAKE = 2  # raise to re-record everything
 LOUD = ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "24000"]  # loud enough for a street
 
 
-def to_mp3(samples, rate, path, bitrate="56k", extra=()):
+def to_mp3(samples, rate, path, bitrate="48k", extra=()):
     pcm = (np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes()
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", "-",
                     *extra, "-b:a", bitrate, str(path)], input=pcm, check=True)
@@ -43,7 +47,19 @@ def foghorn(out):
            ["-af", "afade=t=in:d=0.15,afade=t=out:st=4.6:d=1.4,loudnorm=I=-15:TP=-1.5"])
 
 
-def main(script, folder):
+def merge(folder, new):
+    out = Path(folder)
+    index_file = out / "index.json"
+    index = json.loads(index_file.read_text()) if index_file.exists() else {}
+    for part in sorted(Path(new).rglob("index*.json")):
+        index.update(json.loads(part.read_text()))
+    for clip in Path(new).rglob("*.mp3"):
+        shutil.copy(clip, out / clip.name)
+    index_file.write_text(json.dumps(index, separators=(",", ":")))
+    print(len(index), "recordings in the library")
+
+
+def main(script, folder, share=0, shares=1, new=None):
     out = Path(folder)
     out.mkdir(exist_ok=True)
     try:
@@ -54,6 +70,12 @@ def main(script, folder):
     index = json.loads(index_file.read_text()) if index_file.exists() else {}
     todo = [s for s in json.loads(Path(script).read_text())
             if index.get(s["id"], {}).get("h") != s["h"] or index[s["id"]].get("v") != TAKE or not (out / f"{s['id']}.mp3").exists()]
+    todo = todo[int(share)::int(shares)]
+    done = {}
+    if new:  # one share of a big job: keep it apart, merge later
+        out = Path(new)
+        out.mkdir(exist_ok=True)
+        index_file, index = out / f"index{share}.json", done
     print(len(todo), "stories to record")
     if todo:
         from kokoro import KPipeline
@@ -72,4 +94,4 @@ def main(script, folder):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    merge(*sys.argv[2:4]) if sys.argv[1] == "merge" else main(*sys.argv[1:6])
