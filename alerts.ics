@@ -24,31 +24,15 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:20261223-views@foghorn
-DTSTAMP:20261223T000000Z
-DTSTART;TZID=America/Los_Angeles:20261223T100000
-DTEND;TZID=America/Los_Angeles:20261223T120000
-SUMMARY:You can see forever: Inspiration Point
-LOCATION:Inspiration Point\, San Francisco
-GEO:37.792;-122.458
-DESCRIPTION:No fog\, no haze. This is a day for the tall places. Try Insp
- iration Point. Open Foghorn: https://mbblakey-web.github.io/foghorn/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:You can see forever
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261224-fog@foghorn
-DTSTAMP:20261223T000000Z
-DTSTART;TZID=America/Los_Angeles:20261224T070000
-DTEND;TZID=America/Los_Angeles:20261224T090000
-SUMMARY:Walk into the fog: Ina Coolbrith Park
-LOCATION:Ina Coolbrith Park\, San Francisco
-GEO:37.7986;-122.4134
+DTSTAMP:20261224T000000Z
+DTSTART;TZID=America/Los_Angeles:20261224T180000
+DTEND;TZID=America/Los_Angeles:20261224T200000
+SUMMARY:Walk into the fog: Mount Sutro Forest
+LOCATION:Mount Sutro Forest\, San Francisco
+GEO:37.7606;-122.4508
 DESCRIPTION:Karl is in town. Streetlights with halos\, horns on the water
- . It never looks more like itself. Try Ina Coolbrith Park. Open Foghorn: 
+ . It never looks more like itself. Try Mount Sutro Forest. Open Foghorn: 
  https://mbblakey-web.github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -58,15 +42,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:20261225-washed@foghorn
-DTSTAMP:20261223T000000Z
-DTSTART;TZID=America/Los_Angeles:20261225T110000
-DTEND;TZID=America/Los_Angeles:20261225T130000
-SUMMARY:After the rain: Mount Davidson Forest
-LOCATION:Mount Davidson Forest\, San Francisco
-GEO:37.7401;-122.4565
+DTSTAMP:20261224T000000Z
+DTSTART;TZID=America/Los_Angeles:20261225T090000
+DTEND;TZID=America/Los_Angeles:20261225T110000
+SUMMARY:After the rain: Glen Canyon and Islais Creek
+LOCATION:Glen Canyon and Islais Creek\, San Francisco
+GEO:37.7368;-122.4417
 DESCRIPTION:It rained\, and now it isn't. The air is scrubbed and the woo
- ds smell incredible. Try Mount Davidson Forest. Open Foghorn: https://mbb
- lakey-web.github.io/foghorn/
+ ds smell incredible. Try Glen Canyon and Islais Creek. Open Foghorn: http
+ s://mbblakey-web.github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:After the rain
@@ -74,36 +58,53 @@ TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:20261226-rain@foghorn
-DTSTAMP:20261223T000000Z
-DTSTART;TZID=America/Los_Angeles:20261226T100000
-DTEND;TZID=America/Los_Angeles:20261226T120000
-SUMMARY:Rainy-day plan: SFMOMA
-LOCATION:SFMOMA\, San Francisco
-GEO:37.7857;-122.4011
-DESCRIPTION:It wants to rain. Good. Everything indoors is cozier\, and no
- body else is out. Try SFMOMA. Open Foghorn: https://mbblakey-web.github.i
- o/foghorn/
+UID:20261226-washed@foghorn
+DTSTAMP:20261224T000000Z
+DTSTART;TZID=America/Los_Angeles:20261226T170000
+DTEND;TZID=America/Los_Angeles:20261226T190000
+SUMMARY:After the rain: Lovers' Lane to Inspiration Point
+LOCATION:Lovers' Lane to Inspiration Point\, San Francisco
+GEO:37.7978;-122.4498
+DESCRIPTION:It rained\, and now it isn't. The air is scrubbed and the woo
+ ds smell incredible. Try Lovers' Lane to Inspiration Point. Open Foghorn:
+  https://mbblakey-web.github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Rainy-day plan
+DESCRIPTION:After the rain
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:20261227-night@foghorn
-DTSTAMP:20261223T000000Z
-DTSTART;TZID=America/Los_Angeles:20261227T220000
-DTEND;TZID=America/Los_Angeles:20261227T235300
-SUMMARY:City lights: Pier 14
-LOCATION:Pier 14\, San Francisco
-GEO:37.7934;-122.3908
-DESCRIPTION:A clear night. The whole grid is lit up like somebody plugged
-  it in. Bring a friend and a jacket. Try Pier 14. Open Foghorn: https://m
- bblakey-web.github.io/foghorn/
+UID:20261227-views@foghorn
+DTSTAMP:20261224T000000Z
+DTSTART;TZID=America/Los_Angeles:20261227T100000
+DTEND;TZID=America/Los_Angeles:20261227T120000
+SUMMARY:You can see forever: Pioneer Park\, Coit Tower
+LOCATION:Pioneer Park\, Coit Tower\, San Francisco
+GEO:37.8024;-122.4058
+DESCRIPTION:No fog\, no haze. This is a day for the tall places. Try Pion
+ eer Park\, Coit Tower. Open Foghorn: https://mbblakey-web.github.io/fogho
+ rn/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:City lights
+DESCRIPTION:You can see forever
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261228-rain@foghorn
+DTSTAMP:20261224T000000Z
+DTSTART;TZID=America/Los_Angeles:20261228T110000
+DTEND;TZID=America/Los_Angeles:20261228T130000
+SUMMARY:Rainy-day plan: Grace Cathedral
+LOCATION:Grace Cathedral\, San Francisco
+GEO:37.7919;-122.4129
+DESCRIPTION:It wants to rain. Good. Everything indoors is cozier\, and no
+ body else is out. Try Grace Cathedral. Open Foghorn: https://mbblakey-web
+ .github.io/foghorn/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Rainy-day plan
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
