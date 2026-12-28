@@ -23,7 +23,7 @@ Kitchen Istanbul|food|349 Clement St|New Bib Gourmand. Turkish cooking on Clemen
 Okane|food|669 Townsend St|Bib Gourmand. Casual Japanese and sushi in SoMa|mich
 Outerlands|food|4001 Judah St|Bib Gourmand. Driftwood walls, great bread, ocean air|mich
 Trestle|food|531 Jackson St|Bib Gourmand. A set menu that keeps the bill sane|mich
-Yank Sing|food|101 Spear St|Bib Gourmand. The dim sum carts everyone argues about|mich
+Yank Sing|food|49 Stevenson St|America's Classic. The dim sum carts everyone argues about|jbf
 Z & Y|food|655 Jackson St|Bib Gourmand. Sichuan with real heat|mich
 Californios|food|355 11th St|Three Michelin stars. Mexican fine dining|mich
 Quince|food|470 Pacific Ave|Michelin-starred. A special-occasion tasting menu|stars
