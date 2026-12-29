@@ -24,33 +24,16 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:20261228-run@foghorn
-DTSTAMP:20261228T000000Z
-DTSTART;TZID=America/Los_Angeles:20261228T060000
-DTEND;TZID=America/Los_Angeles:20261228T080000
-SUMMARY:Perfect for a run: Crissy Field to Fort Point
-LOCATION:Crissy Field to Fort Point\, San Francisco
-GEO:37.806;-122.4483
-DESCRIPTION:51 degrees and hardly any wind. Your legs will never have it 
- easier. Try Crissy Field to Fort Point. Open Foghorn: https://mbblakey-we
- b.github.io/foghorn/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Perfect for a run
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261229-run@foghorn
-DTSTAMP:20261228T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;TZID=America/Los_Angeles:20261229T060000
 DTEND;TZID=America/Los_Angeles:20261229T080000
-SUMMARY:Perfect for a run: Ocean Beach and Sunset Dunes
-LOCATION:Ocean Beach and Sunset Dunes\, San Francisco
-GEO:37.7694;-122.5108
-DESCRIPTION:46 degrees and hardly any wind. Your legs will never have it 
- easier. Try Ocean Beach and Sunset Dunes. Open Foghorn: https://mbblakey-
- web.github.io/foghorn/
+SUMMARY:Perfect for a run: Lake Merced loop
+LOCATION:Lake Merced loop\, San Francisco
+GEO:37.729;-122.495
+DESCRIPTION:47 degrees and hardly any wind. Your legs will never have it 
+ easier. Try Lake Merced loop. Open Foghorn: https://mbblakey-web.github.i
+ o/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Perfect for a run
@@ -59,14 +42,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:20261230-rain@foghorn
-DTSTAMP:20261228T000000Z
-DTSTART;TZID=America/Los_Angeles:20261230T100000
-DTEND;TZID=America/Los_Angeles:20261230T120000
-SUMMARY:Rainy-day plan: Grace Cathedral
-LOCATION:Grace Cathedral\, San Francisco
-GEO:37.7919;-122.4129
+DTSTAMP:20261229T000000Z
+DTSTART;TZID=America/Los_Angeles:20261230T170000
+DTEND;TZID=America/Los_Angeles:20261230T190000
+SUMMARY:Rainy-day plan: Musée Mécanique
+LOCATION:Musée Mécanique\, San Francisco
+GEO:37.8093;-122.4158
 DESCRIPTION:It wants to rain. Good. Everything indoors is cozier\, and no
- body else is out. Try Grace Cathedral. Open Foghorn: https://mbblakey-web
+ body else is out. Try Musée Mécanique. Open Foghorn: https://mbblakey-web
  .github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -76,9 +59,26 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:20261231-rain@foghorn
-DTSTAMP:20261228T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;TZID=America/Los_Angeles:20261231T100000
 DTEND;TZID=America/Los_Angeles:20261231T120000
+SUMMARY:Rainy-day plan: Ferry Building
+LOCATION:Ferry Building\, San Francisco
+GEO:37.7955;-122.3937
+DESCRIPTION:It wants to rain. Good. Everything indoors is cozier\, and no
+ body else is out. Try Ferry Building. Open Foghorn: https://mbblakey-web.
+ github.io/foghorn/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Rainy-day plan
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101-rain@foghorn
+DTSTAMP:20261229T000000Z
+DTSTART;TZID=America/Los_Angeles:20270101T100000
+DTEND;TZID=America/Los_Angeles:20270101T120000
 SUMMARY:Rainy-day plan: SFMOMA
 LOCATION:SFMOMA\, San Francisco
 GEO:37.7857;-122.4011
@@ -92,19 +92,19 @@ TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:20270101-rain@foghorn
-DTSTAMP:20261228T000000Z
-DTSTART;TZID=America/Los_Angeles:20270101T100000
-DTEND;TZID=America/Los_Angeles:20270101T120000
-SUMMARY:Rainy-day plan: Cable Car Museum
-LOCATION:Cable Car Museum\, San Francisco
-GEO:37.7947;-122.4115
-DESCRIPTION:It wants to rain. Good. Everything indoors is cozier\, and no
- body else is out. Try Cable Car Museum. Open Foghorn: https://mbblakey-we
- b.github.io/foghorn/
+UID:20270102-kite@foghorn
+DTSTAMP:20261229T000000Z
+DTSTART;TZID=America/Los_Angeles:20270102T110000
+DTEND;TZID=America/Los_Angeles:20270102T130000
+SUMMARY:Kite weather: Bernal Heights summit
+LOCATION:Bernal Heights summit\, San Francisco
+GEO:37.7432;-122.4141
+DESCRIPTION:20 mile an hour wind and dry. Stop fighting it and go fly som
+ ething. Try Bernal Heights summit. Open Foghorn: https://mbblakey-web.git
+ hub.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Rainy-day plan
+DESCRIPTION:Kite weather
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
