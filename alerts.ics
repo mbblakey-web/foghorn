@@ -24,44 +24,44 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:20261229-run@foghorn
-DTSTAMP:20261229T000000Z
-DTSTART;TZID=America/Los_Angeles:20261229T060000
-DTEND;TZID=America/Los_Angeles:20261229T080000
-SUMMARY:Perfect for a run: Lake Merced loop
-LOCATION:Lake Merced loop\, San Francisco
-GEO:37.729;-122.495
-DESCRIPTION:47 degrees and hardly any wind. Your legs will never have it 
- easier. Try Lake Merced loop. Open Foghorn: https://mbblakey-web.github.i
- o/foghorn/
+UID:20261230-fog@foghorn
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=America/Los_Angeles:20261230T200000
+DTEND;TZID=America/Los_Angeles:20261230T220000
+SUMMARY:Walk into the fog: Buena Vista Park
+LOCATION:Buena Vista Park\, San Francisco
+GEO:37.7682;-122.4412
+DESCRIPTION:Karl is in town. Streetlights with halos\, horns on the water
+ . It never looks more like itself. Try Buena Vista Park. Open Foghorn: ht
+ tps://mbblakey-web.github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Perfect for a run
+DESCRIPTION:Walk into the fog
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:20261230-rain@foghorn
-DTSTAMP:20261229T000000Z
-DTSTART;TZID=America/Los_Angeles:20261230T170000
-DTEND;TZID=America/Los_Angeles:20261230T190000
-SUMMARY:Rainy-day plan: Musée Mécanique
-LOCATION:Musée Mécanique\, San Francisco
-GEO:37.8093;-122.4158
-DESCRIPTION:It wants to rain. Good. Everything indoors is cozier\, and no
- body else is out. Try Musée Mécanique. Open Foghorn: https://mbblakey-web
- .github.io/foghorn/
+UID:20261231-washed@foghorn
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=America/Los_Angeles:20261231T120000
+DTEND;TZID=America/Los_Angeles:20261231T140000
+SUMMARY:After the rain: Mount Davidson Forest
+LOCATION:Mount Davidson Forest\, San Francisco
+GEO:37.7401;-122.4565
+DESCRIPTION:It rained\, and now it isn't. The air is scrubbed and the woo
+ ds smell incredible. Try Mount Davidson Forest. Open Foghorn: https://mbb
+ lakey-web.github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Rainy-day plan
+DESCRIPTION:After the rain
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:20261231-rain@foghorn
-DTSTAMP:20261229T000000Z
-DTSTART;TZID=America/Los_Angeles:20261231T100000
-DTEND;TZID=America/Los_Angeles:20261231T120000
+UID:20270101-rain@foghorn
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=America/Los_Angeles:20270101T100000
+DTEND;TZID=America/Los_Angeles:20270101T120000
 SUMMARY:Rainy-day plan: Ferry Building
 LOCATION:Ferry Building\, San Francisco
 GEO:37.7955;-122.3937
@@ -75,36 +75,36 @@ TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:20270101-rain@foghorn
-DTSTAMP:20261229T000000Z
-DTSTART;TZID=America/Los_Angeles:20270101T100000
-DTEND;TZID=America/Los_Angeles:20270101T120000
-SUMMARY:Rainy-day plan: SFMOMA
-LOCATION:SFMOMA\, San Francisco
-GEO:37.7857;-122.4011
-DESCRIPTION:It wants to rain. Good. Everything indoors is cozier\, and no
- body else is out. Try SFMOMA. Open Foghorn: https://mbblakey-web.github.i
- o/foghorn/
+UID:20270102-views@foghorn
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=America/Los_Angeles:20270102T100000
+DTEND;TZID=America/Los_Angeles:20270102T120000
+SUMMARY:You can see forever: Lands End Coastal Trail
+LOCATION:Lands End Coastal Trail\, San Francisco
+GEO:37.7803;-122.5118
+DESCRIPTION:No fog\, no haze. This is a day for the tall places. Try Land
+ s End Coastal Trail. Open Foghorn: https://mbblakey-web.github.io/foghorn
+ /
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Rainy-day plan
+DESCRIPTION:You can see forever
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:20270102-kite@foghorn
-DTSTAMP:20261229T000000Z
-DTSTART;TZID=America/Los_Angeles:20270102T110000
-DTEND;TZID=America/Los_Angeles:20270102T130000
-SUMMARY:Kite weather: Bernal Heights summit
-LOCATION:Bernal Heights summit\, San Francisco
-GEO:37.7432;-122.4141
-DESCRIPTION:20 mile an hour wind and dry. Stop fighting it and go fly som
- ething. Try Bernal Heights summit. Open Foghorn: https://mbblakey-web.git
- hub.io/foghorn/
+UID:20270103-rain@foghorn
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=America/Los_Angeles:20270103T100000
+DTEND;TZID=America/Los_Angeles:20270103T120000
+SUMMARY:Rainy-day plan: Grace Cathedral
+LOCATION:Grace Cathedral\, San Francisco
+GEO:37.7919;-122.4129
+DESCRIPTION:It wants to rain. Good. Everything indoors is cozier\, and no
+ body else is out. Try Grace Cathedral. Open Foghorn: https://mbblakey-web
+ .github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Kite weather
+DESCRIPTION:Rainy-day plan
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
