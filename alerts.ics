@@ -24,15 +24,48 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:20261231-fog@foghorn
-DTSTAMP:20261231T000000Z
-DTSTART;TZID=America/Los_Angeles:20261231T170000
-DTEND;TZID=America/Los_Angeles:20261231T190000
-SUMMARY:Walk into the fog: Golden Gate Bridge
-LOCATION:Golden Gate Bridge\, San Francisco
-GEO:37.8078;-122.475
+UID:20270101-run@foghorn
+DTSTAMP:20270101T000000Z
+DTSTART;TZID=America/Los_Angeles:20270101T060000
+DTEND;TZID=America/Los_Angeles:20270101T080000
+SUMMARY:Perfect for a run: Lake Merced loop
+LOCATION:Lake Merced loop\, San Francisco
+GEO:37.729;-122.495
+DESCRIPTION:46 degrees and hardly any wind. Your legs will never have it 
+ easier. Try Lake Merced loop. Open Foghorn: https://mbblakey-web.github.i
+ o/foghorn/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Perfect for a run
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270102-views@foghorn
+DTSTAMP:20270101T000000Z
+DTSTART;TZID=America/Los_Angeles:20270102T100000
+DTEND;TZID=America/Los_Angeles:20270102T120000
+SUMMARY:You can see forever: Inspiration Point
+LOCATION:Inspiration Point\, San Francisco
+GEO:37.792;-122.458
+DESCRIPTION:No fog\, no haze. This is a day for the tall places. Try Insp
+ iration Point. Open Foghorn: https://mbblakey-web.github.io/foghorn/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:You can see forever
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270103-fog@foghorn
+DTSTAMP:20270101T000000Z
+DTSTART;TZID=America/Los_Angeles:20270103T180000
+DTEND;TZID=America/Los_Angeles:20270103T200000
+SUMMARY:Walk into the fog: Ina Coolbrith Park
+LOCATION:Ina Coolbrith Park\, San Francisco
+GEO:37.7986;-122.4134
 DESCRIPTION:Karl is in town. Streetlights with halos\, horns on the water
- . It never looks more like itself. Try Golden Gate Bridge. Open Foghorn: 
+ . It never looks more like itself. Try Ina Coolbrith Park. Open Foghorn: 
  https://mbblakey-web.github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -41,49 +74,16 @@ TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:20270101-views@foghorn
-DTSTAMP:20261231T000000Z
-DTSTART;TZID=America/Los_Angeles:20270101T160000
-DTEND;TZID=America/Los_Angeles:20270101T180000
-SUMMARY:You can see forever: Golden Gate Overlook
-LOCATION:Golden Gate Overlook\, San Francisco
-GEO:37.8035;-122.4775
-DESCRIPTION:No fog\, no haze. This is a day for the tall places. Try Gold
- en Gate Overlook. Open Foghorn: https://mbblakey-web.github.io/foghorn/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:You can see forever
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:20270102-kite@foghorn
-DTSTAMP:20261231T000000Z
-DTSTART;TZID=America/Los_Angeles:20270102T110000
-DTEND;TZID=America/Los_Angeles:20270102T130000
-SUMMARY:Kite weather: Crissy Field\, East Beach
-LOCATION:Crissy Field\, East Beach\, San Francisco
-GEO:37.806;-122.449
-DESCRIPTION:21 mile an hour wind and dry. Stop fighting it and go fly som
- ething. Try Crissy Field\, East Beach. Open Foghorn: https://mbblakey-web
- .github.io/foghorn/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Kite weather
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:20270103-rain@foghorn
-DTSTAMP:20261231T000000Z
-DTSTART;TZID=America/Los_Angeles:20270103T100000
-DTEND;TZID=America/Los_Angeles:20270103T120000
-SUMMARY:Rainy-day plan: Musée Mécanique
-LOCATION:Musée Mécanique\, San Francisco
-GEO:37.8093;-122.4158
+UID:20270105-rain@foghorn
+DTSTAMP:20270101T000000Z
+DTSTART;TZID=America/Los_Angeles:20270105T100000
+DTEND;TZID=America/Los_Angeles:20270105T120000
+SUMMARY:Rainy-day plan: Ferry Building
+LOCATION:Ferry Building\, San Francisco
+GEO:37.7955;-122.3937
 DESCRIPTION:It wants to rain. Good. Everything indoors is cozier\, and no
- body else is out. Try Musée Mécanique. Open Foghorn: https://mbblakey-web
- .github.io/foghorn/
+ body else is out. Try Ferry Building. Open Foghorn: https://mbblakey-web.
+ github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Rainy-day plan
@@ -91,16 +91,16 @@ TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:20270105-rain@foghorn
-DTSTAMP:20261231T000000Z
-DTSTART;TZID=America/Los_Angeles:20270105T100000
-DTEND;TZID=America/Los_Angeles:20270105T120000
-SUMMARY:Rainy-day plan: SFMOMA
-LOCATION:SFMOMA\, San Francisco
-GEO:37.7857;-122.4011
+UID:20270106-rain@foghorn
+DTSTAMP:20270101T000000Z
+DTSTART;TZID=America/Los_Angeles:20270106T100000
+DTEND;TZID=America/Los_Angeles:20270106T120000
+SUMMARY:Rainy-day plan: Cable Car Museum
+LOCATION:Cable Car Museum\, San Francisco
+GEO:37.7947;-122.4115
 DESCRIPTION:It wants to rain. Good. Everything indoors is cozier\, and no
- body else is out. Try SFMOMA. Open Foghorn: https://mbblakey-web.github.i
- o/foghorn/
+ body else is out. Try Cable Car Museum. Open Foghorn: https://mbblakey-we
+ b.github.io/foghorn/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Rainy-day plan
